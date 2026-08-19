@@ -279,6 +279,7 @@
   .wl-bar { height: 100%; border-radius: 2px; transition: width 0.3s; }
   .wl-ok  .wl-bar { background: #22c55e; } .wl-ok  .wl-count { color: #166534; }
   .wl-warn .wl-bar { background: #f59e0b; } .wl-warn .wl-count { color: #92400e; }
+  .wl-full .wl-bar { background: #f97316; } .wl-full .wl-count { color: #7c2d12; }
   .wl-over .wl-bar { background: #ef4444; } .wl-over .wl-count { color: #991b1b; }
 
   .assay-tf-row select, .assay-tf-row input[type="date"] { padding: 3px 7px; border: 0.5px solid var(--border-med); border-radius: 6px; font-size: 11px; background: var(--surface); color: var(--text); outline: none; font-family: inherit; }
@@ -1266,8 +1267,9 @@ function renderWorkload() {
           ? '<div class="wl-cell wl-na">—</div>'
           : '<div class="wl-cell wl-over"><div class="wl-count">'+used+'<span class="wl-max">/0</span></div><div class="wl-bar-wrap"><div class="wl-bar" style="width:100%"></div></div></div>';
       } else {
-        var pct = Math.min(Math.round(used / dayMax * 100), 100);
-        var cls = pct >= 100 ? 'wl-over' : pct >= 75 ? 'wl-warn' : 'wl-ok';
+        var pct = Math.round(used / dayMax * 100);
+        var cls = used > dayMax ? 'wl-over' : used === dayMax ? 'wl-full' : pct >= 75 ? 'wl-warn' : 'wl-ok';
+        pct = Math.min(pct, 100);
         html += '<div class="wl-cell '+cls+'">'
           + '<div class="wl-count">'+used+'<span class="wl-max">/'+dayMax+'</span></div>'
           + '<div class="wl-bar-wrap"><div class="wl-bar" style="width:'+pct+'%"></div></div>'
